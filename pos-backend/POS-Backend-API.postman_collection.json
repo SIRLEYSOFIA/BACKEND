@@ -1,0 +1,506 @@
+{
+	"info": {
+		"name": "POS Backend API",
+		"description": "Colección completa de endpoints para el sistema POS Backend",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Health",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/health",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "health"]
+						},
+						"description": "Verifica el estado del sistema"
+					}
+				}
+			]
+		},
+		{
+			"name": "Productos",
+			"item": [
+				{
+					"name": "1. Crear Producto - Coca Cola",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"sku\": \"COCA-500\",\n  \"nombre\": \"Coca Cola 500ml\",\n  \"descripcion\": \"Bebida gaseosa\",\n  \"precioUnitario\": 3.50,\n  \"stock\": 100\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/productos",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "productos"]
+						}
+					}
+				},
+				{
+					"name": "2. Crear Producto - Pan",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"sku\": \"PAN-001\",\n  \"nombre\": \"Pan Integral\",\n  \"descripcion\": \"Pan de molde integral\",\n  \"precioUnitario\": 5.00,\n  \"stock\": 50\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/productos",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "productos"]
+						}
+					}
+				},
+				{
+					"name": "3. Crear Producto - Leche",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"sku\": \"LECHE-1L\",\n  \"nombre\": \"Leche Entera 1L\",\n  \"descripcion\": \"Leche entera pasteurizada\",\n  \"precioUnitario\": 4.50,\n  \"stock\": 30\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/productos",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "productos"]
+						}
+					}
+				},
+				{
+					"name": "4. Listar Productos",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/productos?page=0&size=20",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "productos"],
+							"query": [
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "20"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "5. Obtener Producto por SKU",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/productos/COCA-500",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "productos", "COCA-500"]
+						}
+					}
+				},
+				{
+					"name": "6. Actualizar Producto",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"sku\": \"COCA-500\",\n  \"nombre\": \"Coca Cola 500ml\",\n  \"descripcion\": \"Bebida gaseosa - Precio actualizado\",\n  \"precioUnitario\": 4.00,\n  \"stock\": 150\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/productos/COCA-500",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "productos", "COCA-500"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Ventas - Flujo Completo",
+			"item": [
+				{
+					"name": "1. Crear Venta",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"pm.environment.set(\"ventaId\", jsonData.id);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"items\": [\n    {\n      \"sku\": \"COCA-500\",\n      \"cantidad\": 2\n    },\n    {\n      \"sku\": \"PAN-001\",\n      \"cantidad\": 1\n    }\n  ],\n  \"descuentoPct\": 0\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/ventas",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "ventas"]
+						},
+						"description": "Crea una venta con 2 Coca Colas y 1 Pan. Guarda el ID en variable de entorno."
+					}
+				},
+				{
+					"name": "2. Obtener Venta",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/ventas/{{ventaId}}",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "ventas", "{{ventaId}}"]
+						},
+						"description": "Obtiene los detalles de la venta creada"
+					}
+				},
+				{
+					"name": "3. Agregar Item a Venta",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"sku\": \"LECHE-1L\",\n  \"cantidad\": 1\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/ventas/{{ventaId}}/items",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "ventas", "{{ventaId}}", "items"]
+						},
+						"description": "Agrega 1 Leche a la venta"
+					}
+				},
+				{
+					"name": "4. Confirmar Venta",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/ventas/{{ventaId}}/confirmar",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "ventas", "{{ventaId}}", "confirmar"]
+						},
+						"description": "Confirma la venta y verifica stock"
+					}
+				},
+				{
+					"name": "5. Registrar Pago",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"montoRecibido\": 50.00\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/ventas/{{ventaId}}/pagos",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "ventas", "{{ventaId}}", "pagos"]
+						},
+						"description": "Registra el pago de la venta"
+					}
+				}
+			]
+		},
+		{
+			"name": "Ventas - Con Descuento",
+			"item": [
+				{
+					"name": "1. Crear Venta con 10% Descuento",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"pm.environment.set(\"ventaDescuentoId\", jsonData.id);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"items\": [\n    {\n      \"sku\": \"COCA-500\",\n      \"cantidad\": 5\n    }\n  ],\n  \"descuentoPct\": 10.0\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/ventas",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "ventas"]
+						}
+					}
+				},
+				{
+					"name": "2. Confirmar y Pagar",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/ventas/{{ventaDescuentoId}}/confirmar",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "ventas", "{{ventaDescuentoId}}", "confirmar"]
+						}
+					}
+				},
+				{
+					"name": "3. Pagar Venta con Descuento",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"montoRecibido\": 25.00\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/ventas/{{ventaDescuentoId}}/pagos",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "ventas", "{{ventaDescuentoId}}", "pagos"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Ventas - Cancelación",
+			"item": [
+				{
+					"name": "1. Crear Venta para Cancelar",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"pm.environment.set(\"ventaCancelarId\", jsonData.id);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"items\": [\n    {\n      \"sku\": \"PAN-001\",\n      \"cantidad\": 2\n    }\n  ],\n  \"descuentoPct\": 0\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/ventas",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "ventas"]
+						}
+					}
+				},
+				{
+					"name": "2. Cancelar Venta",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/ventas/{{ventaCancelarId}}/cancelar",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "ventas", "{{ventaCancelarId}}", "cancelar"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Casos de Error",
+			"item": [
+				{
+					"name": "Error - Producto No Encontrado",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/productos/PROD-INEXISTENTE",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "productos", "PROD-INEXISTENTE"]
+						},
+						"description": "Debe retornar 404"
+					}
+				},
+				{
+					"name": "Error - SKU Duplicado",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"sku\": \"COCA-500\",\n  \"nombre\": \"Producto Duplicado\",\n  \"precioUnitario\": 10.00,\n  \"stock\": 10\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/productos",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "productos"]
+						},
+						"description": "Debe retornar 409 (SKU ya existe)"
+					}
+				},
+				{
+					"name": "Error - Precio Inválido",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"sku\": \"PROD-ERROR\",\n  \"nombre\": \"Producto Error\",\n  \"precioUnitario\": 0.00,\n  \"stock\": 10\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/productos",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "productos"]
+						},
+						"description": "Debe retornar 422 (precio debe ser > 0)"
+					}
+				},
+				{
+					"name": "Error - Stock Insuficiente",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"items\": [\n    {\n      \"sku\": \"COCA-500\",\n      \"cantidad\": 1000\n    }\n  ],\n  \"descuentoPct\": 0\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/ventas",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "ventas"]
+						},
+						"description": "Crea venta con cantidad mayor al stock disponible"
+					}
+				}
+			]
+		}
+	]
+}
